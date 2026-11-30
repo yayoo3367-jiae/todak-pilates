@@ -22,7 +22,9 @@
   .hero-title em { font-style: normal; color: #c4a882; }
   .hero-sub { font-size: 14px; color: #9a8878; line-height: 1.9; margin-bottom: 36px; }
   .hero-line { width: 36px; height: 1px; background: #c4a882; margin: 0 auto 36px; }
-  .hero-cta { display: inline-block; background: #c4a882; color: #241c10; font-size: 14px; font-weight: 500; padding: 16px 40px; border-radius: 4px; text-decoration: none; letter-spacing: 0.04em; }
+  .hero-cta { display: inline-block; background: #c4a882; color: #241c10; font-size: 15px; font-weight: 500; padding: 16px 32px; border-radius: 4px; text-decoration: none; letter-spacing: 0.04em; min-height: 52px; box-sizing: border-box; line-height: 20px; }
+  .hero-cta-naver { display: inline-block; background: #03C75A; color: #fff; font-size: 15px; font-weight: 500; padding: 16px 32px; border-radius: 4px; text-decoration: none; letter-spacing: 0.02em; min-height: 52px; box-sizing: border-box; line-height: 20px; margin-top: 10px; }
+  .hero-ctas { display: flex; flex-direction: column; align-items: center; gap: 10px; }
 
   /* 섹션 공통 */
   .section { padding: 72px 24px; max-width: 640px; margin: 0 auto; }
@@ -88,6 +90,46 @@
   .final-cta { display: inline-block; background: #c4a882; color: #241c10; font-size: 14px; font-weight: 500; padding: 18px 48px; border-radius: 4px; text-decoration: none; letter-spacing: 0.04em; }
 
   .footer { background: #1a1208; padding: 24px; text-align: center; font-size: 11px; color: #5a4a38; letter-spacing: 0.06em; }
+
+  /* 모바일 하단 고정 CTA */
+  .sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 300; display: none; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: rgba(250,247,242,0.97); border-top: 1px solid rgba(36,28,16,0.12); box-shadow: 0 -2px 14px rgba(0,0,0,0.12); }
+  .sticky-cta a { flex: 1 1 0; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 8px 10px; border-radius: 8px; font-family: 'Noto Sans KR', sans-serif; font-size: 15px; font-weight: 500; line-height: 1.25; text-align: center; text-decoration: none; }
+  .sticky-naver { background: #03C75A; color: #fff; }
+  .sticky-kakao { background: #FEE500; color: #191919; flex: 0 0 34%; }
+  .floating-coaching { position: fixed; bottom: 20px; right: 20px; z-index: 250; }
+  .floating-coaching a { display: block; background: #c4a882; color: #1a1208; font-size: 13px; font-family: 'Noto Sans KR', sans-serif; padding: 12px 18px; border-radius: 30px; text-decoration: none; font-weight: 700; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+  @media (max-width: 900px) {
+    .sticky-cta { display: flex; }
+    body { padding-bottom: 84px; }
+    .floating-coaching { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+  }
+
+  /* 모바일 가독성 */
+  @media (max-width: 768px) {
+    body { font-size: 16px; }
+    .hero { padding: 56px 20px 52px; }
+    .hero-title { font-size: 27px; line-height: 1.5; }
+    .hero-sub { font-size: 15px; }
+    .hero-cta, .hero-cta-naver { width: 100%; max-width: 360px; }
+    .hero-ctas { width: 100%; }
+    .section { padding: 52px 20px; }
+    .section-title { font-size: 21px; }
+    .section-body { font-size: 15.5px; line-height: 1.9; }
+    .pain-list li { font-size: 15px; }
+    .chain-text { font-size: 15px; }
+    .week-title { font-size: 15px; }
+    .week-desc { font-size: 13.5px; }
+    .profile-body { font-size: 15.5px; }
+    .spec-item { font-size: 14px; }
+    .faq-q { font-size: 15px; }
+    .faq-a { font-size: 14.5px; }
+    .final-title { font-size: 21px; }
+    .final-sub { font-size: 15px; }
+    .final-cta { display: block; width: 100%; min-height: 54px; box-sizing: border-box; }
+    .price-main { font-size: 28px; }
+    .floating-coaching { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+    .floating-coaching a { font-size: 14px; padding: 12px 16px; }
+  }
 </style>
 </head>
 <body>
@@ -108,7 +150,13 @@
     자세 하나로 전부 달라져요.
   </p>
   <div class="hero-line"></div>
-  <a href="#purchase" class="hero-cta">8주 프로그램 시작하기</a>
+  <div class="hero-ctas">
+    <a href="https://m.booking.naver.com/booking/6/bizes/1260777" class="hero-cta-naver" target="_blank" rel="noopener">1:1 체험 50,000원 네이버 예약</a>
+    <a href="#purchase" class="hero-cta">8주 프로그램 안내 보기</a>
+  </div>
+  <div style="margin-top: 18px; font-size: 13px; color: #9a8878; line-height: 1.8;">
+    마포역 도보 5~10분 · 러브필라테스 마포점<br>방문 상담 20분 무료
+  </div>
 </div>
 
 <div class="divider"></div>
@@ -530,15 +578,14 @@
     <div style="font-size: 11px; color: #5a4a38;">문의 즉시 전자책 발송 · 24시간 이내 답변</div>
   </div>
     <div style="margin-top: 24px; background: #f5f0e8; border-radius: 8px; padding: 20px; text-align: center;">
-      <div style="font-size: 13px; color: #7a6a58; line-height: 1.9; margin-bottom: 16px;">
-        프로그램 가격 및 자세한 내용은<br>
-        카카오톡으로 문의해주세요.<br>
-        <span style="font-size: 12px; color: #aaa;">부담 없이 먼저 물어보셔도 돼요 :)</span>
+      <div style="font-size: 14px; color: #5a4a38; line-height: 1.9; margin-bottom: 16px;">
+        오프라인 1:1 수업은 네이버 예약에서<br>
+        바로 확인하고 예약하실 수 있어요.
       </div>
+      <a href="https://m.booking.naver.com/booking/6/bizes/1260777" target="_blank" rel="noopener" style="display:block; background:#03C75A; color:#fff; font-size:15px; font-weight:500; padding:16px 24px; border-radius:4px; text-decoration:none; letter-spacing:0.02em; min-height:52px; box-sizing:border-box; line-height:20px;">네이버로 1:1 체험 예약하기 →</a>
+      <div style="font-size: 12px; color: #9a8878; margin-top: 12px; line-height:1.8;">첫 체험 50분 50,000원 · 방문 상담 20분 무료<br>마포역 도보 5~10분 (러브필라테스 마포점)</div>
     </div>
-    <a href="https://open.kakao.com/o/ssAR1vni" class="price-cta" style="margin-top: 16px;">카카오톡으로 문의하기 →</a>
-    <div class="price-notice">문의 즉시 전자책 발송 · 24시간 이내 답변</div>
-  </div><!-- FAQ -->
+  </div><!-- /purchase -->
 <div class="section" style="padding-top: 0;">
   <div class="section-tag">FAQ</div>
   <h2 class="section-title">자주 묻는 질문</h2>
@@ -582,15 +629,22 @@
   <h2 style="font-family:inherit; font-size:22px; font-weight:400; color:#241c10; line-height:1.7; margin-bottom:12px;">상담 신청</h2>
   <p style="font-size:13px; color:#7a6a58; margin-bottom:32px; line-height:1.9;">전화 또는 카카오톡으로 편하게 문의해 주세요.</p>
   <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
-    <a href="tel:010-4283-1207" style="display:inline-block; background:#c4a882; color:#241c10; font-size:14px; font-weight:500; padding:16px 32px; border-radius:4px; text-decoration:none; letter-spacing:0.02em;">전화로 상담하기 (010-4283-1207)</a>
-    <a href="https://open.kakao.com/o/ssAR1vni" target="_blank" rel="noopener" style="display:inline-block; background:transparent; border:1px solid #c4a882; color:#241c10; font-size:14px; font-weight:500; padding:16px 32px; border-radius:4px; text-decoration:none; letter-spacing:0.02em;">카카오톡으로 문의하기</a>
+    <a href="https://m.booking.naver.com/booking/6/bizes/1260777" target="_blank" rel="noopener" style="display:inline-block; background:#03C75A; color:#fff; font-size:15px; font-weight:500; padding:16px 28px; border-radius:4px; text-decoration:none; letter-spacing:0.02em; min-height:52px; box-sizing:border-box; line-height:20px;">네이버로 1:1 체험 예약하기</a>
+    <a href="tel:010-4283-1207" style="display:inline-block; background:#c4a882; color:#241c10; font-size:15px; font-weight:500; padding:16px 28px; border-radius:4px; text-decoration:none; letter-spacing:0.02em; min-height:52px; box-sizing:border-box; line-height:20px;">전화로 상담하기 (010-4283-1207)</a>
+    <a href="https://open.kakao.com/o/ssAR1vni" target="_blank" rel="noopener" style="display:inline-block; background:transparent; border:1px solid #c4a882; color:#241c10; font-size:15px; font-weight:500; padding:16px 28px; border-radius:4px; text-decoration:none; letter-spacing:0.02em; min-height:52px; box-sizing:border-box; line-height:20px;">카카오톡으로 문의하기</a>
   </div>
 </div>
 
-<div class="footer">토닥필라 · TODAK PILA</div>
+<div class="footer">토닥필라 · TODAK PILA<br><a href="./index.html" style="color:#9a8878; text-decoration:none; display:inline-block; padding:6px;">← 홈(체험 예약)으로</a></div>
 
-<div style="position:fixed;bottom:20px;right:20px;z-index:999;">
-  <a href="./coaching.html" style="display:block;background:#c4a882;color:#1a1208;font-size:13px;font-family:'Noto Sans KR',sans-serif;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,0.3);">코칭 신청 →</a>
+<!-- 모바일 하단 고정 CTA -->
+<div class="sticky-cta" aria-label="빠른 예약">
+  <a href="https://m.booking.naver.com/booking/6/bizes/1260777" class="sticky-naver" target="_blank" rel="noopener">1:1 체험 예약 50,000원</a>
+  <a href="https://open.kakao.com/o/ssAR1vni" class="sticky-kakao" target="_blank" rel="noopener">카톡 상담</a>
+</div>
+
+<div class="floating-coaching">
+  <a href="./coaching.html">코칭 신청 →</a>
 </div>
 
 <!-- 가치사다리 섹션 -->
@@ -640,7 +694,7 @@
             <div style="font-size:13px; color:#f5f0e8; font-weight:500;">마인드풀 진단</div>
             <div style="font-size:11px; color:#7a6a58;">무료 3분</div>
           </div>
-          <a href="./todak_mindfull_v2.html" style="margin-left:auto; font-size:11px; color:#7a9cc4; text-decoration:none; border:1px solid rgba(122,156,196,0.4); padding:4px 10px; border-radius:4px; white-space:nowrap;">진단 →</a>
+          <a href="./mindful.html" style="margin-left:auto; font-size:11px; color:#7a9cc4; text-decoration:none; border:1px solid rgba(122,156,196,0.4); padding:4px 10px; border-radius:4px; white-space:nowrap;">진단 →</a>
         </div>
         <div style="display:flex; align-items:center; gap:12px; padding:12px 16px; background:rgba(122,156,196,0.08); border-radius:8px; border-left:3px solid #7a9cc4;">
           <div style="font-size:10px; color:#7a9cc4; min-width:36px;">STEP 2</div>
@@ -655,7 +709,7 @@
             <div style="font-size:13px; color:#f5f0e8; font-weight:500;">무료 줌 미팅</div>
             <div style="font-size:11px; color:#7a6a58;">무료 30분</div>
           </div>
-          <a href="./todak_mindfull_v2.html" style="margin-left:auto; font-size:11px; color:#7a9cc4; text-decoration:none; border:1px solid rgba(122,156,196,0.4); padding:4px 10px; border-radius:4px; white-space:nowrap;">신청 →</a>
+          <a href="./mindful.html" style="margin-left:auto; font-size:11px; color:#7a9cc4; text-decoration:none; border:1px solid rgba(122,156,196,0.4); padding:4px 10px; border-radius:4px; white-space:nowrap;">신청 →</a>
         </div>
       </div>
     </div>
